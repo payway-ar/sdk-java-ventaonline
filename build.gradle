@@ -1,56 +1,50 @@
 apply plugin: 'idea'
 apply plugin: 'java'
-apply plugin: "maven-publish"
+apply plugin: 'maven-publish'
 apply plugin: 'eclipse'
-apply plugin: "maven"
-version = '2.8.0'
+
+version = '2.8.7'
 group = 'com.decidir.api'
 
-sourceCompatibility = 1.7
-targetCompatibility = 1.7
+java {
+    sourceCompatibility = JavaVersion.VERSION_1_8
+    targetCompatibility = JavaVersion.VERSION_1_8
+}
 
 jar {
     manifest {
-        attributes 'Implementation-Title': 'Java SDK for Payway', 'Implementation-Version': version
+        attributes 'Implementation-Title': 'Java SDK for Payway', 'Implementation-Version': project.version
     }
 }
 
-allprojects {
-    apply plugin: 'java'
-    sourceCompatibility = 1.7
-    targetCompatibility = 1.7
-}
-
-//create a single Jar with all dependencies
+// Create a single Jar with all runtime dependencies.
 task releaseJar(type: Jar) {
     manifest {
-        attributes 'Implementation-Title': 'Java SDK for Payway', 'Implementation-Version': version
+        attributes 'Implementation-Title': 'Java SDK for Payway', 'Implementation-Version': project.version
     }
-    archiveName 'payway-v'+ version +'-java7.jar'
-    destinationDir project.file('dist')		
-    from { configurations.compile.collect { it.isDirectory() ? it : zipTree(it) } }
+    archiveFileName.set("payway-v${project.version}-java8.jar")
+    destinationDirectory.set(layout.projectDirectory.dir('dist'))
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    from { configurations.runtimeClasspath.collect { it.isDirectory() ? it : zipTree(it) } }
     with jar
 }
 
 repositories {
     mavenCentral()
-
-    // Spock snapshots are available from the Sonatype OSS snapshot repository
-    maven { url "http://oss.sonatype.org/content/repositories/snapshots/" }
 }
 
 dependencies {
-    compile 'com.squareup.retrofit2:retrofit:2.11.0'
-    compile "com.squareup.retrofit2:converter-jackson:2.11.0"
-    compile 'com.squareup.okio:okio:3.10.2'
-    compile 'com.google.code.gson:gson:2.8.9'
+    implementation platform('com.fasterxml.jackson:jackson-bom:2.23.1')
+    implementation 'com.squareup.retrofit2:retrofit:3.0.0'
+    implementation 'com.squareup.retrofit2:converter-jackson:3.0.0'
+    implementation 'com.google.code.gson:gson:2.15.0'
 }
 
 publishing {
     publications {
         mavenJar(MavenPublication) {
            artifact releaseJar
-           artifactId 'payway-sdk-java7'
+           artifactId 'payway-sdk-java8'
            version project.version
         }
     }

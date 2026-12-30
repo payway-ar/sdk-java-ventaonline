@@ -133,22 +133,14 @@ A continuación, se presenta un diagrama con el Flujo de un Pago.
 
 <a name="instalacion"></a>
 ## Instalaci&oacute;n
-Se encuentran disponibles *2* implementaciones para la &uacute;ltima versi&oacute;n. Una es compatible con __Java7__ _(o superior)_ y la otra con __Java6__ _(o superior)_.
-Se puede realizar la integración a través de un manager de dependencias, o bien manualmente descargando el _JAR_ desde [Github](https://github.com).
- 
-### Java 7+
-#### Manager de dependencias
-+  __repositoryUrl:__ _http://repo.dev.redbee.io/content/repositories/decidir-sdk/_
-+  __groupId:__ _com.decidir.api_
-+  __artifactId:__ _decidir2-sdk-java7_
-+  __version:__ _2.7.1_
+La SDK requiere **Java 8 o superior**. Se distribuye una sola implementación, compilada para Java 8.
 
-#### Descarga manual
-[Versi&oacute;n 2.7.6](https://github.com/payway-ar/sdk-java-ventaonline/blob/master/dist/payway-v2.7.6-java7.jar)
+### Descarga manual
+Para generar el JAR con sus dependencias incluidas, ejecutar `./gradlew releaseJar`. El archivo generado es `dist/payway-v2.8.7-java8.jar`.
 
 <a name="versionesdejavasoportadas"></a>
 ### Versiones de Java soportadas
-La versi&oacute;n implementada de la SDK, est&aacute; testeada para versiones a partir de **Java 1.6**
+La SDK requiere **Java 8 o superior**.
 
 [<sub>Volver a inicio</sub>](#inicio)
 
@@ -2701,5 +2693,4 @@ Solo se retorna en transacciones aprobadas por las marcas.
 }
 ```
 [<sub>Volver a inicio</sub>](#inicio)
-
 
