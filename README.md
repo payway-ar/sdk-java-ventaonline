@@ -135,8 +135,8 @@ A continuación, se presenta un diagrama con el Flujo de un Pago.
 ## Instalaci&oacute;n
 La SDK requiere **Java 8 o superior**. Se distribuye una sola implementación, compilada para Java 8.
 
-### Descarga manual
-Para generar el JAR con sus dependencias incluidas, ejecutar `./gradlew releaseJar`. El archivo generado es `dist/payway-v2.8.7-java8.jar`.
+#### Descarga manual
+[Versi&oacute;n 2.8.7](https://github.com/payway-ar/sdk-java-ventaonline/blob/master/dist/payway-v2.8.7-java8.jar)
 
 <a name="versionesdejavasoportadas"></a>
 ### Versiones de Java soportadas
